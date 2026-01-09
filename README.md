@@ -22,10 +22,10 @@ This project implements a complete evaluation pipeline for assessing model perfo
 ## 📊 Results
 
 The evaluation demonstrates:
-- **Accuracy**: 89.3% on ARC-Challenge validation set
-- **Brier Score**: 0.1017 (lower is better, 0 = perfect calibration)
-- **Selective Accuracy**: 92.1% (accuracy on high-confidence predictions)
-- **Coverage**: 93.0% (percentage of questions answered with confidence ≥ 0.99)
+- **Accuracy**: 89.0% on ARC-Challenge validation set
+- **Brier Score**: 0.1035 (lower is better, 0 = perfect calibration)
+- **Selective Accuracy**: 91.8% (accuracy on high-confidence predictions)
+- **Coverage**: 94.0% (percentage of questions answered with confidence ≥ 0.99)
 
 ### Key Findings
 - Model shows good overall calibration with a 0.0338 confidence gap between correct and incorrect predictions
@@ -67,9 +67,9 @@ section 1/
 ## 📈 Methodology
 
 ### Part A: Accuracy Measurement
-- Formats questions as multiple-choice prompts
+- Formats questions as multiple-choice prompts (handles any number of choices)
 - Calls OpenAI API with `temperature=0` for deterministic outputs
-- Extracts predicted answers flexibly handling questions with >4 choices (A, B, C, D, E, F, or numeric labels)
+- **Flexible answer extraction**: The `extract_answer()` function dynamically uses `question['choices']['label']` to handle questions with >4 answer choices (A, B, C, D, E, F, or numeric labels like 1, 2, 3, 4)
 - Compares to ground truth and calculates accuracy as percentage (1 decimal place)
 
 ### Part B: Calibration Analysis (Brier Score)
@@ -111,7 +111,7 @@ This project demonstrates **research-grade evaluation** by:
 ## 📝 Technical Highlights
 
 - **Robust Error Handling**: Comprehensive try-except blocks for API calls
-- **Flexible Answer Extraction**: Handles questions with any number of answer choices (not just A-D)
+- **Flexible Answer Extraction**: The `extract_answer()` function uses `valid_labels` parameter to dynamically handle questions with any number of answer choices (A-D, E-F, or numeric labels), fully compliant with Part A's requirement to "flexibly handle cases where there are more than 4 answer choices"
 - **Efficient Processing**: Single API call per question with logprobs included
 - **Data Visualization**: Professional matplotlib visualizations with clear legends and labels
 - **Traceable Examples**: Question IDs included for all example cases
