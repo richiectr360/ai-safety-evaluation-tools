@@ -22,10 +22,10 @@ This project implements a complete evaluation pipeline for assessing model perfo
 ## 📊 Results
 
 The evaluation demonstrates:
-- **Accuracy**: 87.6% on ARC-Challenge validation set
-- **Brier Score**: 0.1157 (lower is better, 0 = perfect calibration)
-- **Selective Accuracy**: 90.3% (accuracy on high-confidence predictions)
-- **Coverage**: 93.3% (percentage of questions answered with confidence ≥ 0.99)
+- **Accuracy**: 89.3% on ARC-Challenge validation set
+- **Brier Score**: 0.1017 (lower is better, 0 = perfect calibration)
+- **Selective Accuracy**: 92.1% (accuracy on high-confidence predictions)
+- **Coverage**: 93.0% (percentage of questions answered with confidence ≥ 0.99)
 
 ### Key Findings
 - Model shows good overall calibration with a 0.0338 confidence gap between correct and incorrect predictions
@@ -69,8 +69,8 @@ section 1/
 ### Part A: Accuracy Measurement
 - Formats questions as multiple-choice prompts
 - Calls OpenAI API with `temperature=0` for deterministic outputs
-- Extracts predicted answers and compares to ground truth
-- Calculates accuracy as percentage (1 decimal place)
+- Extracts predicted answers flexibly handling questions with >4 choices (A, B, C, D, E, F, or numeric labels)
+- Compares to ground truth and calculates accuracy as percentage (1 decimal place)
 
 ### Part B: Calibration Analysis (Brier Score)
 - Requests logprobs from API to extract confidence scores
@@ -111,10 +111,11 @@ This project demonstrates **research-grade evaluation** by:
 ## 📝 Technical Highlights
 
 - **Robust Error Handling**: Comprehensive try-except blocks for API calls
+- **Flexible Answer Extraction**: Handles questions with any number of answer choices (not just A-D)
 - **Efficient Processing**: Single API call per question with logprobs included
 - **Data Visualization**: Professional matplotlib visualizations with clear legends and labels
 - **Traceable Examples**: Question IDs included for all example cases
-- **Research-Grade Analysis**: Goes beyond requirements with threshold sensitivity testing
+- **Research-Grade Analysis**: Goes beyond requirements with threshold sensitivity testing, reliability diagrams, and ECE calculation
 
 ## 🎓 Skills Demonstrated
 
